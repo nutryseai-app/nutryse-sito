@@ -198,17 +198,17 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}footer nav a{color:var(--mut
         <div style="padding:44px 14px 0">
           <div style="font-size:19px;font-weight:800">Ciao, Marco</div><div class="sm" style="font-size:11px;font-weight:600">Giovedì 5 novembre</div>
           <div style="font-size:11.5px;font-weight:800;margin:12px 0 5px 4px">Novembre</div>
-          <div class="scard" style="display:flex;gap:2px;padding:4px 3px;margin-bottom:10px">
+          <div style="display:flex;gap:2px;padding:2px 0;margin-bottom:10px">
             <script>document.write(['L','M','M','G','V','S','D'].map(function(d,i){
               /* calendario come nell'app: pallino sotto il giorno (pieno = obiettivo, rosso = superato,
                  mezzo = sotto, tratteggiato = giorno futuro); oggi = pillola nera */
-              var sel=i==3, ink=sel?'#fff':'var(--stext)', dot;
+              var sel=i==3, ink=sel?'var(--scr)':'var(--stext)', dot;
               if(i==0) dot='background:'+ink;
               else if(i==1) dot='background:#E0483C';
               else if(i==2||i==3) dot='border:1.2px solid '+ink+';background:linear-gradient(90deg,'+ink+' 50%,transparent 50%)';
-              else dot='border:1px dashed rgba(11,16,32,.35)';
+              else dot='border:1px dashed var(--smuted)';
               return '<div style="flex:1;text-align:center;padding:5px 0 6px;border-radius:12px;'+(sel?'background:var(--stext);':'')+'">'
-                +'<div style="font-size:8.5px;font-weight:600;color:'+(sel?'rgba(255,255,255,.75)':'var(--smuted)')+'">'+d+'</div>'
+                +'<div style="font-size:8.5px;font-weight:600;color:'+(sel?'var(--scr)':'var(--smuted)')+';opacity:'+(sel?.75:1)+'">'+d+'</div>'
                 +'<div style="font-size:11px;font-weight:500;margin-top:2px;color:'+ink+'">'+(i+2)+'</div>'
                 +'<div style="width:5px;height:5px;border-radius:50%;margin:3px auto 0;box-sizing:border-box;'+dot+'"></div></div>';
             }).join(''))</script>
